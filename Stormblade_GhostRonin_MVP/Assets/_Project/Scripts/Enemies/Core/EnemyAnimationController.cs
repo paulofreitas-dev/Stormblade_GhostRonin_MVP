@@ -50,7 +50,7 @@ public class EnemyAnimationController : MonoBehaviour
     private void OnDisable()
     {
         if(hitReactionController != null)
-            hitReactionController.OnHitReactionFinished += HandleHitReactionStarted;
+            hitReactionController.OnHitReactionFinished -= HandleHitReactionStarted;
 
         if(laneMovement != null)
         {

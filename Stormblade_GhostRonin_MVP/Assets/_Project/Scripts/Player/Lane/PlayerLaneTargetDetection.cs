@@ -18,8 +18,18 @@ public class PlayerLaneTargetDetection : MonoBehaviour
     [SerializeField] private bool lastSearchFoundTarget;
     [SerializeField] private Vector2 lastTargetPosition;
 
-    public bool TryFindTarget(GameplayLane targetLane, out Vector2 targetPlayerPosition)
+    public bool TryFindTarget(GameplayLane targetLane, 
+    out Vector2 targetPlayerPosition)
     {
+        // Preserva o comportamento original
+        return TryFindTarget(targetLane, 0f, out targetPlayerPosition);
+
+    }
+
+    public bool TryFindTarget(GameplayLane targetLane, float horizontalOffset, 
+    out Vector2 targetPlayerPosition)
+    {
+
         targetPlayerPosition = default;
 
         if(groundCheck == null)
@@ -31,7 +41,8 @@ public class PlayerLaneTargetDetection : MonoBehaviour
 
         LayerMask targetMask = targetLane == GameplayLane.Front ? frontLineMask : backLineMask;
 
-        Vector2 searchOrigin = (Vector2)groundCheck.position + Vector2.up * searchUpDistance;
+        // Procura terreno na posição horizontal desejada
+        Vector2 searchOrigin = (Vector2)groundCheck.position + Vector2.right * horizontalOffset + Vector2.up * searchUpDistance;
 
         float totalSearchDistance = searchUpDistance + searchDownDistance;
 
@@ -55,7 +66,9 @@ public class PlayerLaneTargetDetection : MonoBehaviour
 
         float playerToGroundCheckOffset = transform.position.y - groundCheck.position.y;
 
-        targetPlayerPosition = new Vector2(transform.position.x, hit.point.y + playerToGroundCheckOffset);
+        // Aplica o deslocamento X ao destino
+        targetPlayerPosition = new Vector2(transform.position.x + horizontalOffset,
+        hit.point.y + playerToGroundCheckOffset);
 
         lastSearchFoundTarget = true;
         lastTargetPosition = targetPlayerPosition;

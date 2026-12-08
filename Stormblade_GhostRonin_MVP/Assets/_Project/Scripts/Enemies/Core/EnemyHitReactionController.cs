@@ -124,20 +124,7 @@ public class EnemyHitReactionController : MonoBehaviour
 
     private float CalculatePushDirection(Transform damageSource)
     {
-        if(damageSource != null)
-        {
-            float horizontalDifference = transform.position.x - damageSource.position.x;
-
-            if(Mathf.Abs(horizontalDifference) > 0.01f)
-                return Mathf.Sign(horizontalDifference);
-        }
-
-        // Fallback: recua na direção contrária aquela para a qual o inimigo está olhando
-        if(facingController != null)
-            return facingController.CurrentDirection > 0 ? -1f : 1f;
-
-        // Sem origem ou direção conhecida, não aplica recuo arbitrário
-        return 0f;
+        return EnemyDamageDirectionUtility.CalculatePushDirection(transform, damageSource, facingController);
     }
 
     private void HandleDeath()

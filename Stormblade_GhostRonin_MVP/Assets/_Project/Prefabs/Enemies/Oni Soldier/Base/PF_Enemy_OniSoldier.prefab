@@ -431,7 +431,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTargetDetector
   playerLaneController: {fileID: 0}
   enemyLaneController: {fileID: 6303892786667907711}
-  attackRange: 1.3
+  attackRange: 0.8
   horizontalDistance: 0
   sameLane: 0
   targetAhead: 0
@@ -543,6 +543,10 @@ MonoBehaviour:
   despawnController: {fileID: 8489217399081967990}
   hurtboxCollider: {fileID: 8928569234701596506}
   rewardDrop: {fileID: 2179984363648571606}
+  facingController: {fileID: 2156046213469184082}
+  laneMovement: {fileID: 663406641276966153}
+  fatalPushbackSpeed: 11
+  fatalPushbackDuration: 0.2
   isDying: 0
 --- !u!114 &2179984363648571606
 MonoBehaviour:

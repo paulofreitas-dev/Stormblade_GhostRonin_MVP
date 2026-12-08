@@ -15,6 +15,10 @@ public class PlayerLaneMovement : MonoBehaviour
     [SerializeField] private float transitionDuration = 0.80f;
     [SerializeField] private float arcHeight = 0.8f;
 
+    [Header("Horizontal Lane Movement")]
+    [SerializeField, Min(0f)] private float horizontalLaneDistance = 1.5f;
+    [SerializeField, Range(0f, 1f)] private float horizontalInputThreshold = 0.2f;
+
     [Header("Runtime Debug")]
     [SerializeField] private bool isMovingBetweenLanes;
     [SerializeField] private Vector2 startPosition;
@@ -108,7 +112,19 @@ public class PlayerLaneMovement : MonoBehaviour
                 return;
         }
 
-        if (!targetDetection.TryFindTarget(requestedLane, out Vector2 detectedTargetPosition))
+        // Captura a direção horizontal no início da troca
+        float horizontalInput = inputReader != null ? inputReader.MoveInputX : 0f;
+
+        float horizontalOffset = 0f;
+
+        // Sem direção, mantém o X atual
+        if(Mathf.Abs(horizontalInput) >= horizontalInputThreshold)
+            horizontalOffset = Mathf.Sign(horizontalInput) * horizontalLaneDistance;
+
+        // Procura terreno válido na posição de chegada
+        if (!targetDetection.TryFindTarget(requestedLane,
+        horizontalOffset,
+        out Vector2 detectedTargetPosition))
         {
             Debug.Log($"[LANE MOVE] Nenhum destino válido em {requestedLane}", this);
 
