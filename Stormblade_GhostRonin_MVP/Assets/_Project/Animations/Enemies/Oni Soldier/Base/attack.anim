@@ -22,13 +22,13 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 217365171, guid: 64ab9b21ea57f7b48b94feb8c1e0e6a2, type: 3}
-    - time: 0.33333334
+    - time: 0.25
       value: {fileID: -6248735176221105555, guid: 9e9b8ca5b654b2b4ba8ae11c0fb10e20, type: 3}
-    - time: 0.41666666
+    - time: 0.33333334
       value: {fileID: -5989336918237021304, guid: 9e9b8ca5b654b2b4ba8ae11c0fb10e20, type: 3}
-    - time: 0.5
+    - time: 0.41666666
       value: {fileID: -8858718668889981081, guid: 9e9b8ca5b654b2b4ba8ae11c0fb10e20, type: 3}
-    - time: 0.5833333
+    - time: 0.5
       value: {fileID: -5731911999024070725, guid: 9e9b8ca5b654b2b4ba8ae11c0fb10e20, type: 3}
     attribute: m_Sprite
     path: 
@@ -62,7 +62,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.6666666
+    m_StopTime: 0.5833333
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -82,21 +82,21 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.33333334
+  - time: 0.25
     functionName: EnableAttackHitbox
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.5833333
+  - time: 0.5
     functionName: EndAttack
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.5833333
+  - time: 0.5
     functionName: DisableAttackHitbox
     data: 
     objectReferenceParameter: {fileID: 0}

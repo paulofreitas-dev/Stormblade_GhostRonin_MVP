@@ -105,7 +105,7 @@ Transform:
   m_GameObject: {fileID: 722747635354060845}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.38, y: 1.28, z: 0}
+  m_LocalPosition: {x: -1.38, y: 1.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -133,7 +133,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 722747635354060845}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -545,8 +545,8 @@ MonoBehaviour:
   rewardDrop: {fileID: 2179984363648571606}
   facingController: {fileID: 2156046213469184082}
   laneMovement: {fileID: 663406641276966153}
-  fatalPushbackSpeed: 11
-  fatalPushbackDuration: 0.2
+  fatalPushbackSpeed: 7
+  fatalPushbackDuration: 0.25
   isDying: 0
 --- !u!114 &2179984363648571606
 MonoBehaviour:
